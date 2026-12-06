@@ -84,6 +84,7 @@ def video_id_from_url(value):
     if parsed.scheme == "plugin" and parsed.netloc in (
         "plugin.video.youtube",
         "plugin.video.sendtokodi",
+        "plugin.video.ytdlpcast",
     ):
         video_id = query.get("video_id", query.get("videoid", [None]))[0]
         if video_id:
