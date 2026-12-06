@@ -25,6 +25,19 @@ class YouTubeUrlTests(unittest.TestCase):
             "dQw4w9WgXcQ",
         )
 
+    def test_ytdlp_cast_video_url(self):
+        self.assertEqual(
+            youtube_api.video_id_from_url(
+                "plugin://plugin.video.ytdlpcast/?video_id=dQw4w9WgXcQ&seek=0"
+            ),
+            "dQw4w9WgXcQ",
+        )
+
+    def test_ytdlp_cast_non_youtube_url_is_not_an_id(self):
+        self.assertIsNone(
+            youtube_api.video_id_from_url("plugin://plugin.video.ytdlpcast/?url=https%3A%2F%2Fexample.com")
+        )
+
     def test_plugin_path_url(self):
         self.assertEqual(
             youtube_api.video_id_from_url(
